@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Saans: nine years of India's official air quality data, explored and forecast with machine learning." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <title>Saans · How clean is the air India breathes?</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#"><span class="mark">साँस</span> Saans</a>
+      <nav>
+        <a href="#explore">Explore a city</a><a href="#events">Diwali &amp; lockdown</a><a href="#groups">City groups</a><a href="#models">Models</a>
+        <a class="gh" href="https://github.com/anshraj6200/saans" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">India air quality intelligence · CPCB data 2015–2023</p>
+        <h1>How clean is the air<br />India breathes?</h1>
+        <p class="lede" id="lede">Loading nine years of official air quality data…</p>
+        <div class="findings" id="findings"></div>
+      </section>
+
+      <section id="explore" class="block">
+        <div class="block-head">
+          <div><p class="kicker">01 · Explore</p><h2>Pick a city</h2></div>
+          <label class="picker">
+            <span class="sr">City</span>
+            <input id="city-search" list="city-list" placeholder="Search 127 cities…" autocomplete="off" />
+            <datalist id="city-list"></datalist>
+          </label>
+        </div>
+        <div class="quick" id="quick"></div>
+        <article class="city" id="city">
+          <div class="city-head">
+            <div><h3 id="city-name">—</h3><p class="insight" id="city-insight"></p></div>
+            <div class="chips" id="city-chips"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h4>Every day of the year</h4><div class="years" id="years"></div></div>
+            <div class="cal" id="calendar"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div class="grid2">
+            <div class="panel"><h4>Typical month (median AQI)</h4><div class="chart sm"><canvas id="c-monthly"></canvas></div></div>
+            <div class="panel"><h4>Year by year</h4><div class="chart sm"><canvas id="c-yearly"></canvas></div></div>
+          </div>
+          <div class="panel">
+            <h4>2023 forecasts vs reality <span class="muted">· next-day predictions on a year the models never saw</span></h4>
+            <div class="chart lg"><canvas id="c-backtest"></canvas></div>
+          </div>
+          <div class="panel">
+            <h4>Unusual days <span class="muted">· far above the local norm (robust z-score); some are real events, some are likely reporting errors</span></h4>
+            <div id="anomalies"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="block">
+        <p class="kicker">02 · Rankings</p>
+        <h2>The most polluted cities since 2021</h2>
+        <p class="sub">Median AQI and share of days that were “Poor” or worse (AQI above 200). Bihar cities are highlighted.</p>
+        <div class="chart xl"><canvas id="c-ranking"></canvas></div>
+      </section>
+
+      <section id="events" class="block">
+        <p class="kicker">03 · Natural experiments</p>
+        <h2>What changes the air overnight?</h2>
+        <div class="grid2">
+          <div class="panel">
+            <h4>Diwali</h4>
+            <p class="sub" id="diwali-text"></p>
+            <div class="chart sm"><canvas id="c-diwali"></canvas></div>
+          </div>
+          <div class="panel">
+            <h4>The 2020 lockdown</h4>
+            <p class="sub" id="lockdown-text"></p>
+            <div class="chart sm"><canvas id="c-lockdown"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="groups" class="block">
+        <p class="kicker">04 · Unsupervised learning</p>
+        <h2>Cities that breathe alike</h2>
+        <p class="sub" id="groups-text"></p>
+        <div class="chart lg"><canvas id="c-clusters"></canvas></div>
+      </section>
+
+      <section id="models" class="block">
+        <p class="kicker">05 · Machine learning &amp; deep learning</p>
+        <h2>Can we forecast tomorrow’s air?</h2>
+        <p class="sub">Trained on 2015–2021, tuned on 2022, and tested on all of 2023, which the models never saw. Lower error is better.</p>
+        <div class="grid2">
+          <div class="panel"><h4>Next-day forecast, same days for every model</h4><div id="t-h2h"></div></div>
+          <div class="panel"><h4>One week ahead</h4><div id="t-h7"></div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h4>What the model looks at <span class="muted">· mean |SHAP|</span></h4><div class="chart sm"><canvas id="c-importance"></canvas></div></div>
+          <div class="panel"><h4>“Poor air tomorrow” alert</h4><div id="t-alert"></div><p class="note" id="honest"></p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p id="source"></p>
+      <p>Built by <a href="https://anshraj6200.github.io" target="_blank" rel="noopener">Ansh Raj</a> · Python, pandas, LightGBM, Keras, TypeScript, Chart.js · <a href="https://github.com/anshraj6200/saans" target="_blank" rel="noopener">Code &amp; method</a></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
